@@ -562,7 +562,7 @@ void placeCruiser()
             }
             if(x <= top-2 && !(b[x+1][y] | b[x+2][y]) &&
 // special code for 5 by 5 board
-            !(top == 5 && (b[1][1]&b[2][3]&b[5][3]) && y > 3)) {
+            !(top == 5 && pbl%16 == 3 && y > 3)) {
                 b[x][y] = b[x+1][y] = b[x+2][y] = 1;
                 pcl = 16*x + y, pch = 0;
                 placeSub();
@@ -580,7 +580,7 @@ void placeBattle()
             if(b[x][y]) continue;
             if(y <= top-3 && !(b[x][y+1] | b[x][y+2] | b[x][y+3]) &&
 // special code for 5 by 5 board
-            (top > 5 || y == 1)) {
+            !(top == 5 && y == 2)) {
 // top <= 6 is mostly for debugging, so print location of battleship
 //              if(top <= 6 && foot) printf("battle h %d,%d\n", x, y);
                 b[x][y] = b[x][y+1] = b[x][y+2] = b[x][y+3] = 1;
@@ -590,7 +590,7 @@ void placeBattle()
             }
             if(x <= top-3 && !(b[x+1][y] | b[x+2][y] | b[x+3][y]) &&
 // special code for 5 by 5 board
-            (top > 5 || y <= 3)) {
+            !(top == 5 && y > 3)) {
 //              if(top <= 6 && foot) printf("battle v %d,%d\n", x, y);
                 b[x][y] = b[x+1][y] = b[x+2][y] = b[x+3][y] = 1;
                 pbl = 16*x + y, pbh = 0;
