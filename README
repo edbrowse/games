@@ -159,7 +159,7 @@ t5 (5 by 5 grid), t6 (6 by 6 grid), and t8 (8 by 8 grid).
 
 The 4 directory contains my proof of the 4 color theorem,
 including the attendant software.
-The program is only 950 lines long, which isn't bad for what it does.
+The program is only 940 lines long, which isn't bad for what it does.
 I know, this isn't a game, but it's too beautiful not to share.
 The proof requires no calculus or advanced math.
 A gifted high school student could follow it.

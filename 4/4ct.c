@@ -384,7 +384,6 @@ push:
 next:
     c = ++x[level];
     if(c == 5) goto pop;
-
     v = MAXBORDER + level;
 // v is a representation of the vertex in our graph, within the list of edges.
     for(int k = 0; k < nedges; ++k) {
@@ -453,12 +452,10 @@ static void findBands(void)
     if(nbands <= 2) return;
 // starts with r or b, ends in y or g
     if(!(nbands & 1)) return;
-
 // last band is really part of the first  rbrygyb
     for(i = nborder - 1; band[i] == nbands; --i)
         band[i] = 1;
-    --nbands;
-    ++i;
+    --nbands, ++i;
     bandstart[1] = i;
 }
 
@@ -477,14 +474,15 @@ static void swapBand(int n)
 }
 
 #define cpRestore() memcpy(cpc, cp, nborder)
+#define bandOver(v, n) v = start + n; if(v >= nbands) v -= nbands;
+#define bandUnder(v, n) v = start - n; if(v < 0) v += nbands;
 
 static int chainColorable2(void)
 {
     int i, j, rc;
-    int start, start1, start_1, start2, start_2, start3, start_3, start4;
+    int start, start1, start_1, start2, start_2, start3, start_3;
 
     findBands();
-    int halfband = nbands / 2;
 
 // If all rbrbrbrb and we swap r and b, nothing to do.
 // If rbrbrbgygygy and we swap r and b, or g and y, nothing to do.
@@ -578,16 +576,12 @@ So that is the algorithm. */
         }
         for(start = 0; start < nbands; ++start) {
             if(!(m&(1<<start))) continue;
-            start1 = start + 1;
-            if(start1 == nbands) start1 = 0;
+            bandOver(start1, 1);
             if(!(m&(1<<start1))) continue;
-            start_1 = start - 1;
-            if(start_1 < 0) start_1 += nbands;
+            bandUnder(start_1, 1);
             if(!(m&(1<<start_1))) continue;
-            start3 = start + 3; // next band we might need to flip
-            if(start3 >= nbands) start3 -= nbands;
-            start_3 = start - 3;
-            if(start_3 < 0) start_3 += nbands;
+            bandOver(start3, 3);
+            bandUnder(start_3, 3);
             cpRestore();
             swapBand(start1); // we already confirmed this flip
             for(j = start3; j != start_3; j = (j + 2) % nbands) {
@@ -635,16 +629,12 @@ so covered by the double case below. */
 
     if(yescount >= 2) {
         for(start = 0; start < nbands; ++start) {
-            start3 = start + 3; // next band we might need to flip
-            if(start3 >= nbands) start3 -= nbands;
+            bandOver(start3, 3);
             if(!(m&(1<<start3))) continue;
-            start_1 = start - 1;
-            if(start_1 < 0) start_1 += nbands;
+            bandUnder(start_1, 1);
             if(!(m&(1<<start_1))) continue;
-            start1 = start + 1;
-            if(start1 >= nbands) start1 -= nbands;
-            start2 = start + 2;
-            if(start2 >= nbands) start2 -= nbands;
+            bandOver(start1, 1);
+            bandOver(start2, 2);
 // if 8 bands, then flipping 0 and 2 is the same as flipping 4 and 6.
 // However the conditions around it are not the same.
             if(start < 4 || nbands > 8) {
@@ -679,6 +669,8 @@ next_double: ;
 }
 
 #undef cpRestore
+#undef bandOver
+#undef bandUnder
 
 static int chainColorable1(void)
 {
@@ -706,17 +698,14 @@ static void printLines(const char *msg, const uchar * a, const uchar * b)
 // Return 1 if this set of sewing and lines allows G to be colored.
 static int checkLines(const uchar * a, const uchar * b)
 {
-    int i, j;
-    const int top = nsew + nlines; // number of connections made in the border
-
     if(debug) printLines("lines", a, b);
 
-    for(i = 0; i < npattern; ++i) {
+    for(int i = 0; i < npattern; ++i) {
         if(colorable[i]) continue;
 // now it's a bad (uncolorable) pattern.
         cp = patterns + i * nborder;
 
-        for(j = 0; j < top; ++j) {
+        for(int j = 0; j < nsew + nlines; ++j) {
 /* If sewing points together, j < nsew, then those points have to have
 the same color. If a line is drawn between points, then those points
 have to have different colores. The exclusive or operator accomplishes this. */
@@ -738,8 +727,7 @@ have to have different colores. The exclusive or operator accomplishes this. */
 next_pattern:;
     }
 
-// this configuration of lines does the trick!
-    return 1;
+    return 1; // this configuration of lines does the trick!
 }
 
 // return 1 if the newest line crosses an earlier line.
