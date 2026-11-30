@@ -1172,6 +1172,13 @@ Both the carrier and the battleship cannot be on the center.
 One of them is above the center, in its quadrant, and triggers the conditions above.
 That completes the analysis of 90 degree rotational symmetry on an odd board.
 We don't have to write software to test for it, we already know the answer.
+
+If you want to adjust this program for a 7 by 7 board,
+you have to go all the way up to the placement of the pt boat.
+The carrier, cruiser, and sub could straddle the midline,
+and the battleship could run down the  midline.
+When this symmetry occurs, the pt must be placed on the left.
+This was too much work for me to bother with.
 *********************************************************************/
 
 /*********************************************************************

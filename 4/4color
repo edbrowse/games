@@ -132,3 +132,4 @@ make
 4ct p* h*
 
 After you have reviewed the code of course. :)
+There is a -d option for debugging.
