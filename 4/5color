@@ -1,0 +1,49 @@
+The 5 color theorem is easy to prove.
+Every map can be colored with five colors.
+Convert the map to a graph, and that graph can be colored with five colors.
+
+Let g be the smallest graph that cannot be 5 colored - if there is such a thing.
+G contains a vertex x of degree 5.
+(Thank you Euler, for this result.)
+If x touches four colors we can assign it the fifth color.
+So assume the ring around x is red orange yellow green blue running clockwise.
+Boldly switch red to yellow, adjacent yellows to red,
+adjacent reds to yellow, etc.
+This allows us to color x red, unless there is a chain
+from red to yellow containing red and yellow vertices.
+this chain acts like a fence, as described earlier.
+Change orange to green, adjacent greens to orange, etc.
+This orange green flip will never reach the green below x,
+as the red-yellow chain contains it.
+Color x orange and we are done.
+Boom!
+
+In the early 1900's the above was extended to four colors,
+and looked compelling, but it was not quite right.
+See if you can spot the error.
+
+Once again x has degree 5.
+Assume x touches all four colors.
+Place blue at the top, reds on either side, and yellow and green at the bottom,
+like a colorful starfish.
+Change blue to yellow.
+This solves the problem, unless there is a blue-yellow chain around.
+Change blue to green, and this solves the problem, unless there is a blue-green chain around.
+Assume both chains exist.
+Change the right red to green.
+This is trapped by the blue-yellow chain, and cannot snake around.
+Then change the left red to yellow.
+This is trapped by the blue-green chain, and cannot snake around.
+Now the ring around x runs blue green yellow green yellow.
+Paint x red and we're done.
+
+But there's a fatal flaw in the reasoning.
+The blue-yellow and blue-green chains can intersect, and cross each other several times.
+When you change the right red to green, this can break the blue-green chain by changing some of the greens to red.
+This can happen while we are still inside the blue-yellow fence.
+When you change the left red to yellow, there is no blue-green chain to contain it.
+It could snake around and change the other yellow vertex incident to x.
+Oops.
+
+The four color theorem is true, but it's not that easy.
+

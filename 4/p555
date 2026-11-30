@@ -1,0 +1,57 @@
+# 4 color theorem.
+
+# This is an input file that is fed to the 4 color theorem analyzer.
+# Give the input file as the command line argument.
+#     4ct p555
+# It describes a particular subgraph to color, no matter how the
+# points around it, i.e. the border, is colored.
+# If the program says ok, then it can always be done.
+
+# This graph consists of 4 points, each of degree 5.
+# They are arranged in a diamond shape.
+# The first line gives the number of points,
+# then +2 indicating 180 degree rotational symmetry,
+# then ^ indicating reflection through the y axis.
+# These are combined to create 4 "rotations", as indicated when you run 4ct.
+# +n^ is the dihedral group of order 2n.
+# Note however that the latest version ignores rotations and reflections.
+# There is virtually no speedup for the graphs we care about,
+# so it represented unnecessary code.
+4+2^
+
+# List the vertices in order with their degrees.
+# Start at the top, where the reflection would take place,
+# then travel around clockwise.
+# Points don't have to run A B C D etc,
+# but I usually do for readability.
+a5 b5 c5 d5
+
+# The connections around the perimeter are implied.
+# List any additional connections here.
+# One more connection creates the diamond.
+a c
+# bd would work just as well.
+
+# Nomenclature:
+# This file is called p555 because it describes a pentagon
+# with 3 pentagons around it.
+# The other two shapes that would complete the ring
+# around the pentagon are not specified.
+# File p565 is a pentagon with pentagon hexagon pentagon around it.
+# It could also be called h555, hexagon with three pentagons.
+# I use e for heptagon, hence e5555 is a heptagon
+# with four pentagons on its border.
+
+# There is an implicit assumption here: the points on the border are distinct.
+# What if two border points are sewn together at the back of the sphere?
+# Essentially, they have the same color.
+# This program already considers these patterns,
+# along with all the others,
+# so there is no trouble.  Same if two
+# border points have a connecting edge and must be different colors.
+# Beyond this, an edge could wrap around behind the sphere and connect
+# two internal points, such that each is the border of the other.
+# In the above this creates a band of width 3, which is impossible,
+# so we're ok; but larger graphs could cause trouble.
+# I assume the diameter of the subgraph is 5 or less.
+# I should probably verify this by software but I don't.

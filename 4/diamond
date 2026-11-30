@@ -1,0 +1,162 @@
+Let G be the smallest uncolorable graph, relative to 4 colors, and step through the vertices of degree 5,
+looking for one that has a positive curvature, including its neighborhood.
+One way to maintain a positive curvature is to have vertices of degree 5 and 6 around.
+Then you get the full value of +1.
+
+For brevity, I may refer to a vertex of degree 5 as a pentagon.
+It comes, after all, from a region on the map that resembles a pentagon.
+A vertex of degree 6 is a hexagon, and so on.
+I hope this is not too confusing.
+The faces of G are never pentagons or hexagons, because G is fully triangulated.
+So there is no ambiguity.
+
+Suppose x has three pentagons above.
+Don't worry about the two vertices below.
+Focus on x and the three pentagons above.
+We can prove that G is in fact colorable, if it contains this arrangement of vertices.
+The proof is tedious, and I present it for illustrative purposes only.
+If you follow along, then you'll see why we need a computer for the rest.
+
+Our diamond looks like two triangles sharing a common side,
+one triangle pointing left and one pointing right.
+Label the left vertex A and the right vertex D.
+The top vertex is B, and the bottom is C.
+Thus BCA and BCD are the two triangles forming the diamond.
+
+Place a ring of 6 points around H, with three points connected to A and three
+points connected to D. The top two points are connected to B,
+and the bottom two points are connected to C.
+(Remember, G is fully triangulated.)
+Number the points 0 through 5, clockwise,
+starting at the upper right. Thus 0 through 2 connect to D,
+and 3 through 5 connect to A.
+
+Adjusting for reflections and rotations, there are 15 distinct color patterns.
+Let's list them in an order that is convenient for human categorization.
+(A computer would probably crank them out lexicographically.)
+Patterns with 3 of a kind - may as well be three reds in positions 1 3 and 5:
+brbrbr, brbrgr, brgrbr, and brgryr.
+I'll try to keep r (red) in position 5 as we go.
+Patterns with three pairs: bgrbgr, bgbrgr, and brgbgr.
+everything hereafter is two pair and two singles.
+Patterns with red above and below, in positions 5 and 3:
+bgbryr, bygrbr, and ybgrbr.
+Patterns with red at the top and at the right:
+brgbyr, brgybr, and grbybr.
+Remaining patterns: bgrbyr and gbrybr.
+Yes indeed, there are 15.
+
+The patterns with 3 of a kind cannot be tackled first,
+so set those aside for now.
+
+Assume A vertex above and below have the same color,
+such as 3 = 5 = r.
+If the colors run bgbrgr, set A = b, D = r, B = g, and C = y.
+Similarly for bybrgr, bygrgr, and ygbrgr.
+These are all directly colorable.
+
+Three other patterns that are directly colorable are:
+yrbrbr, brgbgr, and brgygr.
+The first of these has three reds.
+
+Another three reds is brbrgr. Change the rightmost r to y,
+and if that chains around to the red above or the red below or both,
+change one b to g. The implied patterns are colorable,
+hence brbrgr is also colorable.
+This is the first indirectly colorable, or chain colorable, pattern.
+
+The next 3 red pattern is brgryr.
+Change the rightmost r to y, and if this chains around,
+change b to g or g to b, giving the previous pattern.
+
+The last 3 red pattern is brbrbr.
+Change b to y, leaving 3 reds.
+If this chains around, change a neighboring r to g, leaving three blues.
+That finishes the 3 of a kind patterns.
+
+Let a pair have the same color from a top vertex to the far side.
+thus 5 = 1 = r.
+Some of these patterns have been covered; let's see what's left.
+We've already handled equal colors above and below, so 0 and 2 are different.
+Let 0 and 3 be the same, hence brgbyr.
+Change b to r on the bottom, giving three reds,
+and if this chains around, change y to g.
+Then let 0 and 4 be the same, hence brgybr.
+Swap g and r to get the previous pattern, or swap b and y,
+which is also the previous pattern.
+That takes care of 0 being the same as something else.
+This in turn is the last pattern with r in positions 5 and 1.
+
+There are two more ways to have two pairs and two singles,
+and one pattern remaining with three pairs.
+Start with byrbgr.
+Swap b and y, or change r to g.
+
+consider the 3 pair pattern bgrbgr.
+Swap b and r on the bottom, and if this chains around, change g to y.
+
+Finally consider bgrygr.
+Swap r and b on top, or change g to y.
+
+That is all the patterns.
+G without the diamond is colorable, and G is colorable.
+Therefore, the uncolorable graph G that we seek, cannot contain a 5 diamond.
+
+The logic that was shown above is accomplished by the program 4ct in this directory, with the input file of p555.
+The output looks like this.
+
+p555
+6 border points
+31 patterns
+16 patterns directly colorable
+11 colorable
+4 colorable
+ok
+
+It finds 31 color patterns, rather than 15,
+because it doesn't take advantage of the rotations and reflections, the way we did.
+Other versions of this program do indeed use these symmetries,
+but those modifications only make the program run a few percent faster, and complicate the software.
+Since you may well want to read and review this code, I decided to keep it simple.
+As long as it performs its function, it doesn't matter if it runs a few seconds longer.
+
+After "directly colorable", the program finds the patterns that are
+chain colorable, using the techniques shown above.
+Eventually all the patterns are colorable, and the program says ok.
+This confirms that G cannot contain a 5 diamond, as described in p555.
+
+What about other diamonds around our pentagon x, that might stay within degree 5 or 6?
+Other diamonds that might leave the neighborhood curvature at +1?
+Try putting pentagon hexagon pentagon above x.
+This is ruled out by p565.
+Other diamonds are ruled out by p656, p566, and p666.
+The only diamond that persists is 5 5 6.
+Think of this as a triangle of pentagons, (a triangle of vertices of degree 5), with a hexagon on the side.
+I call this triangle a pentatriangle.
+So we have a pentatriangle with a hexagon on the side, forming a diamond.
+This requires further investigation.
+
+Remember, there are two more vertices around x.
+Suppose these are also of degree 5 or 6.
+The only diamond that is feasible is 5 5 6, and as we march around, it must continue with 6 5 5.
+The ring around x is 5 5 6 5 5, and that establishes a 5 diamond, which we have ruled out.
+We cannot surround x with vertices of degree 5 and 6, if G is to be uncolorable.
+Every pentagon in G touches a higher degree vertex.
+Those higher degree vertices will reduce the overall curvature.
+
+We can't even have four in a row around x, of degree 5 or 6.
+One of the forbidden diamonds will appear,
+or we can invoke p6556.
+If we keep 5 5 6 above x,
+(the only diamond that does not reduce the curvature of x),
+then the vertices below x have degree at least 7.
+We've lost 2/7,
+actually 3/7 when you count the transverse edges,
+and the net curvature is at most 4/7.
+
+You see where we're going with this.
+If x and its neighborhood has a positive curvature, there is some subgraph H we can remove, like the diamonds described above,
+whence we can color the smaller graph, and extend that coloration to H.
+We're almost there.
+Just need a couple of tricks.
+
