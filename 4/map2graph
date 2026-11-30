@@ -55,7 +55,6 @@ There is a generalization here.
 If a vertex has degree 3 or less, i.e. its region touches 3 other regions or less,
 color the rest of the graph first, then this vertex.
 Since this point touches just 3 others, there is always a fourth color available.
-We can always color x and finish the graph.
 
 If there is a graph that cannot be colored with 4 colors, then there is a smallest such graph.
 Call it G.
@@ -97,12 +96,12 @@ When you pushed New Mexico and Utah together, to make a border, you also pushed 
 You could have done it the other way; push Arizona and Colorado together, so that they share a border,
 and push Utah and New Mexico apart.
 This draws a diagonal through the square from lower left to upper right - the other diagonal.
-Notice that it is not possible to do both at the same time.
+It is not possible to do both at the same time.
 You can't push New Mexico and Utah together, and also Colorado and Arizona together at the same time.
 Therefore, in the graph of the United States, you can't draw in both diagonals at the same time.
 You have to pick one or the other.
 You are connecting lower left to upper right, or lower right to upper left.
-The generalization of this idea is: edges do not cross each other.
+The generalization of this is: edges do not cross each other.
 There are other applications of graphs where edges do cross each other, but this isn't one of them.
 When a map is converted into a graph, it can always be drawn so that edges don't cross.
 Some edges may have to curve a bit, we can't guarantee they are all straight lines,
@@ -158,7 +157,7 @@ It cannot snake all the way around to the green vertex to the left of x.
 The red-blue chain acts as a fence.
 After this operation, the points around x run red green blue green, going clockwise,
 and we can color x yellow.
-This is a contradiction.
+This is not suppose to happen.
 Therefore, G does not contain a vertex of degree 4.
 
 This type of chaining is important,

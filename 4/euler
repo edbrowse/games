@@ -55,8 +55,8 @@ because each edge is counted by a vertex on either side.
 
 d*v = 2e
 
-We are assuming the graph is fully triangulated.
-Each face is a triangle.
+Assume the graph is fully triangulated.
+In other words, each face is a triangle.
 Thus d*v is three times the number of faces, since each face is counted three times over, by the three vertices that define it.
 
 d*v = 3f
@@ -151,7 +151,7 @@ Some of these curvatures have to be positive.
 In fact, they have to add up to 12.
 
 Here is the formula for curvature that wins the day.
-For each x of degree 5, add 1 positive, as we should.
+For a vertex x of degree 5, add +1, as we should.
 Imagine counting each of its edges as 1/5, and there are 5 of them, so 5 times 1/5 is 1.
 That is certainly not surprising.
 But in addition, count the incident edges from neighboring vertices of degree 7 or higher.
@@ -166,8 +166,8 @@ This edge out of y won't be counted again; it is only counted here, once, as we 
 We must be careful not to double count.
 We must keep the books.
 
-If y has degree 8, its curvature overall is -2, and the curvature for the edge from y into x is 1/4.
-If there are two vertices of degree 8 incident to x, then we've lost 1/2, and our net curvature is only 1/2.
+If y has degree 8, its curvature overall is -2, and the curvature for the edge from y into x is ¼.
+If there are two vertices of degree 8 incident to x, then we've lost ½, and our net curvature is only ½.
 
 But there's more we can do.
 If those two vertices of degree 8 touch each other,

@@ -37,7 +37,7 @@ This is trapped by the blue-green chain, and cannot snake around.
 Now the ring around x runs blue green yellow green yellow.
 Paint x red and we're done.
 
-But there's a fatal flaw in the reasoning.
+But there's a flaw in the reasoning.
 The blue-yellow and blue-green chains can intersect, and cross each other several times.
 When you change the right red to green, this can break the blue-green chain by changing some of the greens to red.
 This can happen while we are still inside the blue-yellow fence.

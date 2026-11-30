@@ -8,7 +8,7 @@ It comes, after all, from a region on the map that resembles a pentagon.
 A vertex of degree 6 is a hexagon, and so on.
 I hope this is not too confusing.
 The faces of G are never pentagons or hexagons, because G is fully triangulated.
-So there is no ambiguity.
+So there is no ambiguity here.
 
 Suppose x has three pentagons above.
 Don't worry about the two vertices below.
@@ -23,7 +23,7 @@ Label the left vertex A and the right vertex D.
 The top vertex is B, and the bottom is C.
 Thus BCA and BCD are the two triangles forming the diamond.
 
-Place a ring of 6 points around H, with three points connected to A and three
+Place a ring of 6 points around this subgraph H, with three points connected to A and three
 points connected to D. The top two points are connected to B,
 and the bottom two points are connected to C.
 (Remember, G is fully triangulated.)
@@ -74,7 +74,7 @@ Change b to y, leaving 3 reds.
 If this chains around, change a neighboring r to g, leaving three blues.
 That finishes the 3 of a kind patterns.
 
-Let a pair have the same color from a top vertex to the far side.
+Let a pattern have the same color from a top vertex to the far side.
 thus 5 = 1 = r.
 Some of these patterns have been covered; let's see what's left.
 We've already handled equal colors above and below, so 0 and 2 are different.
@@ -123,7 +123,7 @@ As long as it performs its function, it doesn't matter if it runs a few seconds 
 After "directly colorable", the program finds the patterns that are
 chain colorable, using the techniques shown above.
 Eventually all the patterns are colorable, and the program says ok.
-This confirms that G cannot contain a 5 diamond, as described in p555.
+This confirms that G cannot contain a 5 diamond, as described above.
 
 What about other diamonds around our pentagon x, that might stay within degree 5 or 6?
 Other diamonds that might leave the neighborhood curvature at +1?
@@ -156,7 +156,7 @@ and the net curvature is at most 4/7.
 
 You see where we're going with this.
 If x and its neighborhood has a positive curvature, there is some subgraph H we can remove, like the diamonds described above,
-whence we can color the smaller graph, and extend that coloration to H.
+and we can color the smaller graph, and extend that coloration to H.
 We're almost there.
 Just need a couple of tricks.
 
