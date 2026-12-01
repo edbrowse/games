@@ -114,11 +114,12 @@ p555
 ok
 
 It finds 31 color patterns, rather than 15,
-because it doesn't take advantage of the rotations and reflections, the way we did.
-Other versions of this program do indeed use these symmetries,
-but those modifications only make the program run a few percent faster, and complicate the software.
+because it doesn't take advantage of the rotations and reflections, the way we humans do.
+Earlier versions of this program do indeed use these symmetries, (see 4ct.b),
+but those modifications only made the program run a few percent faster.
 Since you may well want to read and review this code, I decided to keep it simple.
 As long as it performs its function, it doesn't matter if it runs a few seconds longer.
+22 seconds, for the entire suite of input files, is fast enough.
 
 After "directly colorable", the program finds the patterns that are
 chain colorable, using the techniques shown above.
@@ -136,7 +137,7 @@ I call this triangle a pentatriangle.
 So we have a pentatriangle with a hexagon on the side, forming a diamond.
 This requires further investigation.
 
-Remember, there are two more vertices around x.
+Remember, there are two more vertices around x, below the diamond.
 Suppose these are also of degree 5 or 6.
 The only diamond that is feasible is 5 5 6, and as we march around, it must continue with 6 5 5.
 The ring around x is 5 5 6 5 5, and that establishes a 5 diamond, which we have ruled out.
@@ -146,7 +147,7 @@ Those higher degree vertices will reduce the overall curvature.
 
 We can't even have four in a row around x, of degree 5 or 6.
 One of the forbidden diamonds will appear,
-or we can invoke p6556.
+or we invoke p6556.
 If we keep 5 5 6 above x,
 (the only diamond that does not reduce the curvature of x),
 then the vertices below x have degree at least 7.
